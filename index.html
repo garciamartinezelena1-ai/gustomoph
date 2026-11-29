@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gusto Mo</title>
+<meta name="description" content="Gusto Mo is Palawan's new local marketplace. Buy and sell with people near you in El Nido and Port Barton.">
+<meta property="og:title" content="Gusto Mo · Palawan's new local marketplace">
+<meta property="og:description" content="Post your items for free, chat and make offers, find deals and local shops in El Nido and Port Barton. Coming soon.">
+<meta property="og:image" content="https://garciamartinezelena1-ai.github.io/gusto-mo/assets/og-image.jpg">
+<meta property="og:url" content="https://garciamartinezelena1-ai.github.io/gusto-mo/">
+<link rel="canonical" href="https://garciamartinezelena1-ai.github.io/gusto-mo/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00C2A8">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Persuade page. Hero: copy left, two real app screens fanned right with the 3D bag above them.
+   Then a category ribbon, an open (card-free) feature list, a full-width Palawan photo, sellers, trust, FAQ, close.
+   Tokens follow the Gusto Mo brief: turquoise #00C2A8 to #008F7A, ink #12241F, Unbounded only for brand moments. */
+:root {
+  --brand: #00c2a8; --brand-deep: #008f7a; --brand-ink: #005c4f;
+  --ink: #12241f; --muted: #46605a; --line: #d4e6e0; --line-soft: #e6f1ed;
+  --bg: #ffffff; --bg-tint: #f2faf7; --bg-mint: #e3f4ef; --surface: #ffffff;
+  --btn: #008f7a; --btn-text: #ffffff; --btn-hover: #007a68;
+  --night: #0b3b33; --night-2: #0f4a40; --night-text: #e8fbf6; --night-muted: #a9d6cc;
+  --danger: #c43d1c; --ok: #007a68; --device: #12241f;
+  --f-display: 'Unbounded', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --f-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --f-word: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --r-s: 10px; --r-m: 14px; --r-l: 20px;
+  --z-sticky: 20; --z-menu: 40; --z-inset: 50;
+  --shadow-phone: 0 40px 60px -28px rgba(0, 70, 60, 0.55), 0 14px 24px -14px rgba(0, 70, 60, 0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #19d3b9; --brand-deep: #4fe0c9; --brand-ink: #9cf0e2;
+    --ink: #e8fbf6; --muted: #a2c4bc; --line: #1f4a42; --line-soft: #173a34;
+    --bg: #0a1f1b; --bg-tint: #0d2823; --bg-mint: #11332d; --surface: #11302a;
+    --btn: #19d3b9; --btn-text: #06231e; --btn-hover: #4fe0c9;
+    --night: #06161a; --night-2: #0a2127; --night-text: #e8fbf6; --night-muted: #8fc2b8;
+    --danger: #ff8a6b; --ok: #4fe0c9; --device: #02100d;
+    --shadow-phone: 0 40px 60px -28px rgba(0, 0, 0, 0.8), 0 14px 24px -14px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --brand: #19d3b9; --brand-deep: #4fe0c9; --brand-ink: #9cf0e2;
+  --ink: #e8fbf6; --muted: #a2c4bc; --line: #1f4a42; --line-soft: #173a34;
+  --bg: #0a1f1b; --bg-tint: #0d2823; --bg-mint: #11332d; --surface: #11302a;
+  --btn: #19d3b9; --btn-text: #06231e; --btn-hover: #4fe0c9;
+  --night: #06161a; --night-2: #0a2127; --night-text: #e8fbf6; --night-muted: #8fc2b8;
+  --danger: #ff8a6b; --ok: #4fe0c9; --device: #02100d;
+  --shadow-phone: 0 40px 60px -28px rgba(0, 0, 0, 0.8), 0 14px 24px -14px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h2.title { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 4.4vw, 42px); line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+.lead { color: var(--muted); font-size: clamp(16px, 1.7vw, 19px); max-width: 54ch; text-wrap: pretty; }
+
+/* header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: calc(var(--z-sticky) + 1); background: var(--bg-tint); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-sticky); background: color-mix(in srgb, var(--bg-tint) 86%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line-soft); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.word { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-word); font-weight: 900; font-size: 24px; letter-spacing: -0.01em; color: var(--brand-ink); text-decoration: none; }
+.actions { display: flex; align-items: center; gap: 10px; }
+
+/* language menu: flag + code, opens a small popover scaled from the trigger */
+.langmenu { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 700 14px var(--f-body); cursor: pointer; transition: transform 160ms var(--ease), border-color 180ms var(--ease); }
+.lang-btn:active { transform: scale(0.97); }
+.lang-btn .chev { transition: transform 200ms var(--ease); }
+.lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.flag { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16); display: block; }
+.flag svg { width: 100%; height: 100%; display: block; }
+.menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 190px; padding: 6px; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -16px rgba(0, 40, 34, 0.35); z-index: var(--z-menu); transform-origin: top right; opacity: 0; transform: scale(0.95) translateY(-4px); pointer-events: none; visibility: hidden; transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 0s linear 160ms; }
+.menu.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; border: 0; border-radius: var(--r-s); background: transparent; color: var(--ink); font: 600 15px var(--f-body); text-align: left; cursor: pointer; }
+.menu button[aria-checked="true"] { background: var(--bg-mint); font-weight: 800; }
+.menu button .tick { margin-left: auto; opacity: 0; color: var(--brand-deep); }
+.menu button[aria-checked="true"] .tick { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .menu button:hover { background: var(--bg-tint); } .lang-btn:hover { border-color: var(--brand); } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border: 0; border-radius: var(--r-m); background: var(--btn); color: var(--btn-text); font: 700 16px var(--f-body); text-decoration: none; cursor: pointer; transition: background-color 180ms var(--ease), transform 160ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn.sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--btn-hover); } }
+.top .nav-cta { display: none; }
+
+/* hero: headline + waitlist left; right a layered, parallax stage of real app screens and real UI copy.
+   Bottom: the Palawan photo fades into two teal waves (as in the poster). Stage sizes use container units so it scales intact. */
+.hero { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(1000px 520px at 78% 8%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 70%), radial-gradient(700px 400px at 0% 100%, color-mix(in srgb, var(--brand-deep) 14%, transparent), transparent 70%), linear-gradient(180deg, var(--bg-tint) 0%, var(--bg-mint) 100%); padding-block: clamp(28px, 5vw, 64px) clamp(170px, 20vw, 290px); }
+.hero .wrap { display: grid; gap: 40px; align-items: center; position: relative; z-index: 2; }
+.hero-sea { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(240px, 30vw, 430px); z-index: 0; pointer-events: none; }
+.hero-sea img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 1; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 62%); mask-image: linear-gradient(180deg, transparent 0%, #000 62%); }
+.hero-sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--brand-deep) 45%, transparent) 100%); mix-blend-mode: multiply; }
+.hero-sea::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--bg-mint) 92%, transparent) 0%, color-mix(in srgb, var(--bg-mint) 60%, transparent) 38%, transparent 62%); }
+.wave { position: absolute; left: 0; right: 0; width: 100%; display: block; z-index: 1; }
+.wave.back { bottom: clamp(10px, 2vw, 26px); height: clamp(60px, 8vw, 110px); color: color-mix(in srgb, var(--brand) 55%, var(--bg)); opacity: 0.9; }
+.wave.front { bottom: -1px; height: clamp(46px, 6vw, 86px); color: var(--bg); }
+
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: var(--night); color: var(--night-text); font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; box-shadow: 0 10px 24px -12px rgba(0, 60, 50, 0.6); }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); animation: pulse 2.4s var(--ease) infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.7); } }
+.hero h1 { margin: 22px 0 0; display: flex; align-items: center; gap: 0.16em; font-family: var(--f-word); font-weight: 900; font-size: clamp(52px, 12vw, 96px); line-height: 1; letter-spacing: -0.02em; color: var(--brand-ink); white-space: nowrap; }
+.hero h1 .mark { width: 1.08em; height: 1.08em; flex: none; filter: drop-shadow(0 0.1em 0.14em rgba(0, 80, 66, 0.28)); }
+.hero .tag { margin-top: 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brand-deep); }
+.hero .what { font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 3.5vw, 38px); line-height: 1.12; letter-spacing: -0.025em; margin-top: 22px; max-width: 18ch; text-wrap: balance; }
+.hero .lead { margin-top: 14px; }
+.almost { display: inline-flex; align-items: baseline; gap: 0.35em; position: relative; margin-top: 30px; font-family: var(--f-display); font-weight: 700; font-size: clamp(19px, 2.3vw, 24px); letter-spacing: -0.02em; color: var(--ink); }
+.almost .u { position: relative; display: inline-block; color: var(--brand-deep); }
+.almost .u svg { position: absolute; left: -2%; width: 104%; bottom: -0.34em; height: 0.34em; overflow: visible; }
+.almost .u path { stroke: var(--brand); stroke-width: 6; stroke-linecap: round; fill: none; stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 900ms 700ms var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.join { margin-top: 18px; max-width: 540px; }
+.join form { display: flex; flex-direction: column; gap: 10px; }
+.join label.lbl { font-weight: 800; font-size: 14px; }
+.join .field { display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1.5px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 22px 40px -26px rgba(0, 80, 66, 0.6); transition: border-color 180ms var(--ease), box-shadow 240ms var(--ease); }
+.join .field:focus-within { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 28%, transparent), 0 22px 40px -26px rgba(0, 80, 66, 0.6); }
+.join input[type="email"] { flex: 1; min-width: 0; min-height: 52px; padding: 0 14px; border: 0; background: transparent; color: var(--ink); font: 500 16px var(--f-body); }
+.join input[type="email"]:focus { outline: none; }
+.join input[type="email"]::placeholder { color: var(--muted); opacity: 0.85; }
+.join .field .btn { flex: none; min-height: 52px; padding: 0 20px; border-radius: 15px; }
+.join .note { font-size: 13px; color: var(--muted); }
+.join .msg { min-height: 22px; font-size: 14px; font-weight: 700; }
+.join .msg.ok { color: var(--ok); } .join .msg.err { color: var(--danger); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* stage */
+.stage { position: relative; width: 100%; max-width: 560px; margin-inline: auto; container-type: inline-size; aspect-ratio: 1 / 1.06; }
+.lay { position: absolute; will-change: transform; }
+.stage .disc { left: 7cqw; top: 9cqw; width: 86cqw; height: 86cqw; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 85%, transparent), color-mix(in srgb, var(--brand) 22%, transparent) 70%, transparent); }
+.stage .ring { left: -2cqw; top: 1cqw; width: 104cqw; height: 104cqw; }
+.stage .ring svg { width: 100%; height: 100%; animation: spin 90s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.phone { position: relative; width: 100%; aspect-ratio: 390 / 844; padding: 1.5cqw; border-radius: 8cqw; background: var(--device); box-shadow: var(--shadow-phone); }
+.phone::after { content: ""; position: absolute; top: 3cqw; left: 50%; width: 12cqw; height: 3.4cqw; border-radius: 3cqw; background: var(--device); transform: translateX(-50%); }
+.phone img { width: 100%; height: 100%; border-radius: 6.6cqw; object-fit: cover; object-position: top; background: var(--bg); }
+.stage .l-p1 { left: 2cqw; top: 17cqw; width: 42cqw; } .stage .l-p1 .phone { transform: rotate(-8deg); }
+.stage .l-p2 { left: 45cqw; top: 6cqw; width: 42cqw; } .stage .l-p2 .phone { transform: rotate(6deg); }
+.fl { display: inline-flex; align-items: center; gap: 1.6cqw; padding: 2.2cqw 3.6cqw; border-radius: 999px; font: 800 max(11px, 3.2cqw) var(--f-body); white-space: nowrap; box-shadow: 0 14px 24px -12px rgba(0, 60, 50, 0.45); }
+.fl svg { width: max(13px, 3.8cqw); height: max(13px, 3.8cqw); flex: none; }
+.fl.bubble { background: var(--surface); color: var(--ink); border-radius: 4cqw 4cqw 4cqw 1cqw; padding: 2.6cqw 4cqw; }
+.fl.offer { background: var(--night); color: var(--night-text); } .fl.offer svg { color: var(--brand); }
+.fl.pin { background: var(--surface); color: var(--ink); } .fl.pin svg { color: var(--brand-deep); }
+.fl.cat { background: linear-gradient(140deg, #ffc24b, #e89a1c); color: #fff; }
+.fl.cat2 { background: linear-gradient(140deg, #7c9cff, #5570d8); color: #fff; }
+.stage .l-bubble { left: -2cqw; top: 3cqw; } .stage .l-offer { left: 62cqw; top: 72cqw; } .stage .l-pin { left: 44cqw; top: 90cqw; } .stage .l-pin2 { left: 3cqw; top: 84cqw; } .stage .l-cat { left: 72cqw; top: 2cqw; } .stage .l-cat2 { left: 66cqw; top: 46cqw; }
+
+/* hero entrance (transform and opacity only) */
+.hero-in { animation: heroIn 760ms var(--ease) both; }
+.hero-in.d1 { animation-delay: 60ms; } .hero-in.d2 { animation-delay: 150ms; } .hero-in.d3 { animation-delay: 240ms; } .hero-in.d4 { animation-delay: 330ms; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.pop { animation: popIn 620ms var(--ease) both; animation-delay: calc(380ms + var(--i, 0) * 90ms); }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: none; } }
+
+/* category ribbon (real categories, icons and colours from the app) */
+.ribbon { padding-block: 8px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ribbon ul { display: flex; gap: 10px; width: max-content; animation: slide 70s linear infinite; }
+.ribbon li { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px 0 14px; border-radius: 999px; background: linear-gradient(140deg, var(--c1), var(--c2)); color: #fff; font-weight: 800; font-size: 15px; white-space: nowrap; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (hover: hover) and (pointer: fine) { .ribbon:hover ul { animation-play-state: paused; } }
+
+section.block { padding-block: clamp(64px, 9vw, 112px); }
+section.block.tight { padding-top: 0; }
+section.block.finds { padding-top: clamp(64px, 9vw, 112px); }
+
+/* features: open list, no cards */
+.feat .wrap { display: grid; gap: 40px; }
+.feat-list { display: grid; }
+.feat-list li { display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding-block: 26px; border-top: 1px solid var(--line); }
+.feat-list li:last-child { border-bottom: 1px solid var(--line); }
+.feat-list .ico { width: 52px; height: 52px; border-radius: var(--r-m); display: grid; place-items: center; background: var(--btn); color: var(--btn-text); }
+.feat-list h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+.feat-list p { margin-top: 6px; color: var(--muted); max-width: 52ch; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.quick span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--bg-mint); color: var(--brand-ink); font-weight: 700; font-size: 14px; }
+
+/* Palawan photo band */
+
+/* sellers */
+.who .wrap { display: grid; gap: 14px; }
+.who article { padding: 32px; border-radius: var(--r-l); background: var(--bg-tint); border: 1px solid var(--line-soft); }
+.who article.biz { background: var(--night); color: var(--night-text); border-color: transparent; }
+.who h3 { font-family: var(--f-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+.who p { margin-top: 10px; color: var(--muted); }
+.who .biz p { color: var(--night-muted); }
+.who ul { margin-top: 20px; display: grid; gap: 12px; }
+.who li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; font-size: 15px; }
+.who li svg { flex: none; margin-top: 3px; color: var(--brand-deep); }
+.who .biz li svg { color: var(--brand); }
+
+/* trust */
+.trust-list { display: grid; gap: 30px; margin-top: 40px; }
+.trust-list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+.trust-list .ico { width: 44px; height: 44px; border-radius: var(--r-s); background: var(--bg-mint); color: var(--brand-ink); display: grid; place-items: center; }
+.trust-list h3 { font-size: 17px; font-weight: 800; }
+.trust-list p { color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 40ch; }
+
+/* faq: soft panels that open with a height transition, left column stays put on desktop */
+.faq-grid { display: grid; gap: 32px; }
+.faq-side { display: grid; gap: 20px; align-content: start; }
+.faq-cta { display: grid; gap: 12px; padding: 22px; border-radius: var(--r-l); background: var(--night); color: var(--night-text); position: relative; overflow: hidden; }
+.faq-cta::after { content: ""; position: absolute; width: 220px; height: 220px; right: -80px; bottom: -110px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 38%, transparent), transparent); }
+.faq-cta strong { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; position: relative; }
+.faq-cta p { color: var(--night-muted); font-size: 15px; position: relative; }
+.faq-cta .btn { background: #fff; color: #0b3b33; justify-self: start; position: relative; }
+@media (hover: hover) and (pointer: fine) { .faq-cta .btn:hover { background: #d9f7f2; } }
+.faq-list { display: grid; gap: 10px; }
+.qa { border-radius: var(--r-l); background: var(--bg-tint); border: 1px solid var(--line-soft); transition: background-color 220ms var(--ease), border-color 220ms var(--ease), box-shadow 260ms var(--ease); }
+.qa.open { background: var(--surface); border-color: var(--line); box-shadow: 0 18px 34px -24px rgba(0, 70, 60, 0.45); }
+.qa h3 { margin: 0; font-size: inherit; }
+.qa-q { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 14px 18px; border: 0; background: transparent; color: var(--ink); font: 800 17px/1.3 var(--f-body); text-align: left; cursor: pointer; border-radius: var(--r-l); transition: transform 160ms var(--ease); }
+.qa-q:active { transform: scale(0.985); }
+.qa-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-mint); color: var(--brand-ink); transition: background-color 220ms var(--ease), color 220ms var(--ease); }
+.qa.open .qa-ico { background: var(--btn); color: var(--btn-text); }
+.qa-q > span:nth-child(2) { flex: 1; text-wrap: balance; }
+.qa-plus { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-mint); transition: transform 280ms var(--ease), background-color 220ms var(--ease); }
+.qa-plus::before, .qa-plus::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--brand-ink); border-radius: 2px; transform: translate(-50%, -50%); }
+.qa-plus::before { width: 12px; height: 2px; } .qa-plus::after { width: 2px; height: 12px; transition: opacity 200ms var(--ease), transform 280ms var(--ease); }
+.qa.open .qa-plus { transform: rotate(180deg); background: var(--bg-tint); } .qa.open .qa-plus::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg); }
+.qa-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms var(--ease); }
+.qa.open .qa-a { grid-template-rows: 1fr; }
+.qa-a > div { overflow: hidden; min-height: 0; }
+.qa-a p { padding: 0 20px 22px 72px; color: var(--muted); max-width: 60ch; opacity: 0; transform: translateY(-4px); transition: opacity 220ms var(--ease), transform 280ms var(--ease); }
+.qa.open .qa-a p { opacity: 1; transform: none; transition-delay: 60ms; }
+@media (hover: hover) and (pointer: fine) { .qa:not(.open):hover { border-color: var(--brand); background: var(--bg-mint); } }
+@media (max-width: 520px) { .qa-q { padding: 12px 14px; gap: 12px; font-size: 16px; } .qa-a p { padding: 0 16px 20px 16px; } }
+
+/* close + footer */
+.final { background: var(--night); color: var(--night-text); position: relative; overflow: hidden; }
+.final::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 30%, transparent), transparent); }
+.final .wrap { display: grid; position: relative; }
+.final h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 6vw, 60px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+.final h2 em { font-style: normal; color: var(--brand); }
+.final p { color: var(--night-muted); max-width: 46ch; }
+.final .btn { background: #fff; color: #0b3b33; }
+@media (hover: hover) and (pointer: fine) { .final .btn:hover { background: #d9f7f2; } }
+.foot { background: var(--night); color: var(--night-muted); border-top: 1px solid rgba(255, 255, 255, 0.1); padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+.foot .word { color: var(--night-text); font-size: 20px; }
+.foot .flags { display: inline-flex; gap: 8px; }
+.foot .flags button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: var(--night-text); font: 700 13px var(--f-body); cursor: pointer; transition: transform 160ms var(--ease), background-color 180ms var(--ease); }
+.foot .flags button:active { transform: scale(0.97); }
+.foot .flags button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.12); }
+.handle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--night-text); font-weight: 700; text-decoration: none; }
+
+/* header: logo and CTA appear once the big hero lockup scrolls away */
+.top .word, .top .nav-cta { transition: opacity 240ms var(--ease), transform 240ms var(--ease); }
+html.js body:not(.past) .top .word, html.js body:not(.past) .top .nav-cta { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+
+/* finds: what people will list and find, in the app's own category colours */
+.finds { background: var(--night); color: var(--night-text); position: relative; overflow: hidden; }
+.finds::before { content: ""; position: absolute; width: 900px; height: 600px; left: 50%; top: -260px; transform: translateX(-50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 26%, transparent), transparent); pointer-events: none; }
+.finds .head { display: grid; gap: 14px; position: relative; margin-bottom: 40px; }
+.finds .lead { color: var(--night-muted); }
+.bento { display: grid; gap: 14px; position: relative; grid-template-columns: minmax(0, 1fr); }
+.tile { position: relative; overflow: hidden; border-radius: var(--r-l); padding: 24px; min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; color: #fff; background: linear-gradient(140deg, var(--c1), var(--c2)); isolation: isolate; transition: transform 260ms var(--ease); }
+.tile .big { position: absolute; right: -18px; top: -18px; width: 150px; height: 150px; color: #fff; opacity: 0.16; z-index: -1; transform: rotate(8deg); }
+.tile .sm { width: 34px; height: 34px; margin-bottom: auto; }
+.tile h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; text-wrap: balance; }
+.tile p { font-size: 14.5px; font-weight: 500; opacity: 0.92; max-width: 34ch; }
+.tile.xl { min-height: 230px; } .tile.xl h3 { font-size: 26px; }
+@media (hover: hover) and (pointer: fine) { .tile:hover { transform: translateY(-4px); } }
+.both { display: grid; gap: 22px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.14); position: relative; }
+.both > div { display: grid; grid-template-columns: 48px 1fr; gap: 16px; }
+.both .ico { width: 48px; height: 48px; border-radius: var(--r-s); background: rgba(255, 255, 255, 0.1); color: var(--brand); display: grid; place-items: center; }
+.both h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.both p { color: var(--night-muted); margin-top: 4px; max-width: 46ch; }
+
+/* pros: services and business portal */
+.pros { background: var(--bg-tint); }
+.pros .wrap { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+.pros .copy { display: grid; gap: 18px; align-content: start; }
+.pros .biz-line { display: grid; grid-template-columns: 44px 1fr; gap: 14px; margin-top: 10px; padding: 18px; border-radius: var(--r-l); background: var(--night); color: var(--night-text); }
+.pros .biz-line .ico { width: 44px; height: 44px; border-radius: var(--r-s); background: rgba(255, 255, 255, 0.1); color: var(--brand); display: grid; place-items: center; }
+.pros .biz-line p { color: var(--night-muted); font-size: 15px; }
+.pros .biz-line strong { display: block; color: var(--night-text); font-size: 17px; margin-bottom: 4px; }
+.svc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.svc li { display: flex; align-items: center; gap: 14px; min-height: 68px; border-top: 1px solid var(--line); font-weight: 800; font-size: 16.5px; letter-spacing: -0.01em; }
+.svc li span.i { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--surface); color: var(--brand-deep); display: grid; place-items: center; box-shadow: 0 1px 0 var(--line-soft); }
+.svc li.hot span.i { background: var(--btn); color: var(--btn-text); }
+@media (max-width: 520px) { .svc { grid-template-columns: minmax(0, 1fr); } }
+
+/* el nido: photo with the map as an inset */
+.pal .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
+.pal .copy { display: grid; gap: 18px; align-content: start; }
+.facts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.facts > div { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 14px 20px 14px 16px; border-radius: var(--r-m); background: var(--bg-mint); }
+.facts svg { grid-row: span 2; color: var(--brand-deep); }
+.facts b { font-family: var(--f-display); font-size: 20px; letter-spacing: -0.02em; line-height: 1.1; }
+.facts span { font-weight: 700; font-size: 13px; color: var(--muted); }
+.scene { position: relative; margin: 0 0 28px; }
+.scene .photo { border-radius: var(--r-l); overflow: hidden; aspect-ratio: 4 / 3.4; box-shadow: 0 30px 50px -34px rgba(0, 60, 50, 0.7); }
+.scene .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.scene .tag { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--ink); font-weight: 800; font-size: 13px; backdrop-filter: blur(6px); }
+.scene .tag svg { color: var(--brand-deep); }
+.mapcard { position: absolute; left: -5%; bottom: -26px; width: 50%; border-radius: var(--r-l); background: var(--night); padding: 6px; overflow: hidden; box-shadow: 0 26px 40px -22px rgba(0, 40, 34, 0.8); border: 1px solid rgba(255, 255, 255, 0.12); }
+.mapcard::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 30% 25%, color-mix(in srgb, var(--brand) 22%, transparent), transparent); }
+.mapsvg { position: relative; display: block; width: 100%; height: auto; }
+.mapsvg .grid path { stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; fill: none; }
+.mapsvg text { font: 800 24px var(--f-body); fill: #e8fbf6; paint-order: stroke; stroke: var(--night); stroke-width: 5px; }
+.mapsvg .pp { fill: var(--brand); transform-box: fill-box; transform-origin: center; animation: ping 2.8s var(--ease) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(4.2); opacity: 0; } }
+.mapcard figcaption { display: none; }
+
+/* closing block */
+.final .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
+.final .intro { display: grid; gap: 20px; justify-items: start; }
+.join.dark { max-width: none; margin: 0; padding: 24px; border-radius: var(--r-l); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); }
+.join.dark .lbl, .join.dark .note { color: var(--night-text); } .join.dark .note { color: var(--night-muted); }
+.join.dark .field { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); box-shadow: none; }
+.join.dark input[type="email"] { color: #fff; } .join.dark input[type="email"]::placeholder { color: var(--night-muted); }
+.join.dark .btn { background: #fff; color: #0b3b33; }
+.join.dark .msg.ok { color: var(--brand); } .join.dark .msg.err { color: #ff9c80; }
+.int { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0 0 4px; }
+.int legend { font-weight: 800; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.int label { position: relative; }
+.int input { position: absolute; opacity: 0; inset: 0; }
+.int span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); font-weight: 700; font-size: 14px; cursor: pointer; transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 160ms var(--ease); }
+.int span:active { transform: scale(0.97); }
+.int input:checked + span { background: var(--brand); border-color: var(--brand); color: #06231e; }
+.int input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.socials { display: none; gap: 10px; flex-wrap: wrap; }
+.socials.on { display: flex; }
+.socials a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); color: var(--night-text); font-weight: 700; text-decoration: none; transition: transform 160ms var(--ease), background-color 180ms var(--ease); }
+.socials a:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .socials a:hover { background: rgba(255, 255, 255, 0.1); } }
+
+/* entrance: transform-led, text stays readable at rest */
+.rv { opacity: 0.001; transform: translateY(16px); transition: opacity 640ms var(--ease), transform 640ms var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.no-js .rv, .rv.static { opacity: 1; transform: none; }
+
+@media (min-width: 720px) {
+  .top .nav-cta { display: inline-flex; }
+  .who .wrap { grid-template-columns: 1fr 1fr; }
+  .trust-list { grid-template-columns: repeat(3, 1fr); gap: 36px; }
+}
+@media (min-width: 960px) {
+  .hero .wrap { grid-template-columns: 1.02fr 0.98fr; gap: 32px; }
+  .hero h1 { font-size: clamp(60px, 6.5vw, 94px); }
+  .feat .wrap { grid-template-columns: 0.8fr 1.2fr; gap: 72px; align-items: start; }
+  .feat .head { position: sticky; top: 112px; }
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile.xl { grid-column: span 2; } .both { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .pal .wrap { grid-template-columns: 0.9fr 1.1fr; gap: 80px; } .pros .wrap { grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: start; } .pros .copy { position: sticky; top: 112px; }
+  .final .wrap { grid-template-columns: 1fr 0.9fr; gap: 64px; align-items: center; }
+  .faq-grid { grid-template-columns: 0.72fr 1.28fr; gap: 72px; align-items: start; } .faq-side { position: sticky; top: 112px; }
+}
+@media (max-width: 420px) { .join .field .btn { padding: 0 14px; font-size: 15px; } .join input[type="email"] { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .rv { opacity: 1; transform: none; }
+  .ribbon { overflow-x: auto; } .ribbon ul { width: auto; flex-wrap: nowrap; }
+}
+</style>
+
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="word" href="#top" aria-label="Gusto Mo">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 17v-4a7 7 0 0 1 14 0v4" fill="none" stroke="var(--brand-deep)" stroke-width="4" stroke-linecap="round"/><path d="M10 16h28a3 3 0 0 1 3 3l2 21a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4l2-21a3 3 0 0 1 3-3z" fill="var(--brand)"/><path d="M16 27a8 8 0 0 0 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M38 4l-3 6M45 10l-6 3" stroke="var(--brand)" stroke-width="3.5" stroke-linecap="round"/></svg>
+      Gusto Mo
+    </a>
+    <div class="actions">
+      <div class="langmenu" id="langmenu">
+        <button type="button" class="lang-btn" id="langbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langlist" aria-label="Language">
+          <span class="flag" id="curflag"></span><span id="curcode">EN</span>
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="menu" id="langlist" role="menu" aria-label="Language"></div>
+      </div>
+      <a class="btn sm nav-cta" href="#join" data-i="nav_cta">Join the waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-sea" aria-hidden="true"><img src="assets/hero.webp" width="2000" height="1333" alt="" fetchpriority="high"></div>
+    <svg class="wave back" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C220 10 420 10 640 56S1040 118 1240 70s150-32 200-14V120H0z" fill="currentColor"/></svg>
+    <svg class="wave front" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C180 80 360 80 560 52S960 0 1180 20s200 28 260 20V80H0z" fill="currentColor"/></svg>
+    <div class="wrap">
+      <div>
+        <span class="pill hero-in"><i></i><span data-i="soon">Coming soon</span></span>
+        <h1 class="hero-in d1"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 17v-4a7 7 0 0 1 14 0v4" fill="none" stroke="var(--brand-deep)" stroke-width="4" stroke-linecap="round"/><path d="M10 16h28a3 3 0 0 1 3 3l2 21a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4l2-21a3 3 0 0 1 3-3z" fill="var(--brand)"/><path d="M16 27a8 8 0 0 0 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M38 4l-3 6M45 10l-6 3" stroke="var(--brand)" stroke-width="3.5" stroke-linecap="round"/></svg><span>Gusto Mo</span></h1>
+        <p class="tag hero-in d1" data-i="tagline">Buy · Sell · Connect</p>
+        <p class="what hero-in d2" data-i="sub">Palawan's new local marketplace.</p>
+        <p class="lead hero-in d2" data-i="lead">Buy and sell anything with people near you, in El Nido and Port Barton. No middlemen, no shipping hassle.</p>
+        <p class="almost hero-in d3"><span data-i="h1a">Almost</span> <span class="u"><span data-i="h1b">here.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C40 4 80 4 120 9S176 14 196 6"/></svg></span></p>
+        <div class="join hero-in d4" id="join">
+          <form class="wlform" novalidate>
+            <label class="lbl" for="email" data-i="form_label">Get an email the day we open</label>
+            <div class="field">
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required placeholder="you@example.com" data-ph="form_ph">
+              <button class="btn" type="submit" data-i="form_btn">Notify me</button>
+            </div>
+            <input class="hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="msg" role="status" aria-live="polite"></p>
+            <p class="note" data-i="form_note">Free to join. We only email you when Gusto Mo opens.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="lay disc" data-d="0.012" aria-hidden="true"></div>
+        <div class="lay ring" data-d="0.02" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="var(--brand)" stroke-opacity="0.45" stroke-width="0.25" stroke-dasharray="1.2 2.4"/></svg></div>
+        <div class="lay l-p1" data-d="0.035"><div class="phone pop" style="--i:0"><img src="assets/app-welcome.webp" width="780" height="1688" alt="Gusto Mo intro screen: Buy and sell, right here in your area."></div></div>
+        <div class="lay l-p2" data-d="0.06"><div class="phone pop" style="--i:1"><img src="assets/app-home.webp" width="780" height="1688" alt="Gusto Mo home screen with colourful category cards and a search bar."></div></div>
+        <div class="lay l-bubble" data-d="0.1" aria-hidden="true"><span class="fl bubble pop" style="--i:4">Available pa po?</span></div>
+        <div class="lay l-cat" data-d="0.11" aria-hidden="true"><span class="fl cat pop" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span data-en="Food" data-tl="Pagkain" data-es="Comida" class="fcat">Food</span></span></div>
+        <div class="lay l-cat2" data-d="0.085" aria-hidden="true"><span class="fl cat2 pop" style="--i:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/></svg><span class="fcat" data-en="Home & living" data-tl="Bahay" data-es="Hogar">Home &amp; living</span></span></div>
+        <div class="lay l-offer" data-d="0.075" aria-hidden="true"><span class="fl offer pop" style="--i:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="8" cy="8" r="1.4"/></svg><span data-i="chip_offer">Make an offer</span></span></div>
+        <div class="lay l-pin2" data-d="0.04" aria-hidden="true"><span class="fl pin pop" style="--i:9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Port Barton</span></div>
+        <div class="lay l-pin" data-d="0.05" aria-hidden="true"><span class="fl pin pop" style="--i:8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>El Nido</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-label="Categories"><ul id="cats"><li style="--c1:#00C2A8;--c2:#00957F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span data-en="Gadgets" data-tl="Gadgets" data-es="Tecnología">Gadgets</span></li><li style="--c1:#FF9F6B;--c2:#E8704A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><span data-en="Clothes" data-tl="Damit" data-es="Ropa">Clothes</span></li><li style="--c1:#7C9CFF;--c2:#5570D8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg><span data-en="Home & living" data-tl="Bahay" data-es="Hogar">Home & living</span></li><li style="--c1:#1F2D2A;--c2:#3C5550"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l4-6h5l4 6M12 10l-2-4H7M14 6h3"/></svg><span data-en="Vehicles" data-tl="Sasakyan" data-es="Vehículos">Vehicles</span></li><li style="--c1:#FFC24B;--c2:#E89A1C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span data-en="Food" data-tl="Pagkain" data-es="Comida">Food</span></li><li style="--c1:#3CC1E0;--c2:#1F8FB8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span data-en="Sports" data-tl="Sports" data-es="Deportes">Sports</span></li><li style="--c1:#F58FB5;--c2:#D6668F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/></svg><span data-en="Baby & kids" data-tl="Baby at kids" data-es="Bebés y niños">Baby & kids</span></li><li style="--c1:#9B8CF0;--c2:#7662D6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span data-en="Services" data-tl="Serbisyo" data-es="Servicios">Services</span></li><li style="--c1:#D4AF37;--c2:#A8841A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4l-2 6 5 11 5-11-2-6"/></svg><span data-en="Jewelry & watches" data-tl="Alahas at relo" data-es="Joyas y relojes">Jewelry & watches</span></li><li style="--c1:#E879C6;--c2:#B4549A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21v-7h6v7zM10 14V9l4-6v11"/></svg><span data-en="Beauty" data-tl="Beauty" data-es="Belleza">Beauty</span></li><li style="--c1:#8D99A6;--c2:#5D6B78"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5-3 3-5-5zM13 11L4 20"/><path d="M11 4l3 3"/></svg><span data-en="Tools & work" data-tl="Tools at trabaho" data-es="Herramientas y trabajo">Tools & work</span></li><li style="--c1:#B07A4F;--c2:#8A5A33"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c3 0 5 3 5 5a2.5 2.5 0 0 1-3 2c-1-.3-1.5-.5-2-.5s-1 .2-2 .5a2.5 2.5 0 0 1-3-2c0-2 2-5 5-5z"/></svg><span data-en="Pet supplies" data-tl="Pet supplies" data-es="Mascotas">Pet supplies</span></li><li style="--c1:#5B8DEF;--c2:#3B63C4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M16 11h.01M18 14h.01"/></svg><span data-en="Entertainment & hobbies" data-tl="Libangan at hobby" data-es="Ocio y aficiones">Entertainment & hobbies</span></li><li style="--c1:#8FA39E;--c2:#5F7470"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg><span data-en="Other" data-tl="Iba pa" data-es="Otros">Other</span></li><li style="--c1:#00C2A8;--c2:#00957F" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span data-en="Gadgets" data-tl="Gadgets" data-es="Tecnología">Gadgets</span></li><li style="--c1:#FF9F6B;--c2:#E8704A" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><span data-en="Clothes" data-tl="Damit" data-es="Ropa">Clothes</span></li><li style="--c1:#7C9CFF;--c2:#5570D8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg><span data-en="Home & living" data-tl="Bahay" data-es="Hogar">Home & living</span></li><li style="--c1:#1F2D2A;--c2:#3C5550" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l4-6h5l4 6M12 10l-2-4H7M14 6h3"/></svg><span data-en="Vehicles" data-tl="Sasakyan" data-es="Vehículos">Vehicles</span></li><li style="--c1:#FFC24B;--c2:#E89A1C" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span data-en="Food" data-tl="Pagkain" data-es="Comida">Food</span></li><li style="--c1:#3CC1E0;--c2:#1F8FB8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span data-en="Sports" data-tl="Sports" data-es="Deportes">Sports</span></li><li style="--c1:#F58FB5;--c2:#D6668F" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/></svg><span data-en="Baby & kids" data-tl="Baby at kids" data-es="Bebés y niños">Baby & kids</span></li><li style="--c1:#9B8CF0;--c2:#7662D6" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span data-en="Services" data-tl="Serbisyo" data-es="Servicios">Services</span></li><li style="--c1:#D4AF37;--c2:#A8841A" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4l-2 6 5 11 5-11-2-6"/></svg><span data-en="Jewelry & watches" data-tl="Alahas at relo" data-es="Joyas y relojes">Jewelry & watches</span></li><li style="--c1:#E879C6;--c2:#B4549A" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21v-7h6v7zM10 14V9l4-6v11"/></svg><span data-en="Beauty" data-tl="Beauty" data-es="Belleza">Beauty</span></li><li style="--c1:#8D99A6;--c2:#5D6B78" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5-3 3-5-5zM13 11L4 20"/><path d="M11 4l3 3"/></svg><span data-en="Tools & work" data-tl="Tools at trabaho" data-es="Herramientas y trabajo">Tools & work</span></li><li style="--c1:#B07A4F;--c2:#8A5A33" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c3 0 5 3 5 5a2.5 2.5 0 0 1-3 2c-1-.3-1.5-.5-2-.5s-1 .2-2 .5a2.5 2.5 0 0 1-3-2c0-2 2-5 5-5z"/></svg><span data-en="Pet supplies" data-tl="Pet supplies" data-es="Mascotas">Pet supplies</span></li><li style="--c1:#5B8DEF;--c2:#3B63C4" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M16 11h.01M18 14h.01"/></svg><span data-en="Entertainment & hobbies" data-tl="Libangan at hobby" data-es="Ocio y aficiones">Entertainment & hobbies</span></li><li style="--c1:#8FA39E;--c2:#5F7470" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg><span data-en="Other" data-tl="Iba pa" data-es="Otros">Other</span></li></ul></div>
+
+  <section class="block feat" aria-labelledby="t-feat">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 class="title" id="t-feat" data-i="feat_title">Want it? Find it.</h2>
+        <p class="lead" style="margin-top:16px" data-i="feat_lead">Everything you need to trade with your neighbours, in one app.</p>
+      </div>
+      <ul class="feat-list">
+        <li class="rv">
+          <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <div><h3 data-i="f1h">Post your items for free in seconds</h3><p data-i="f1p">Take a photo, add a price and post. Sell second-hand and local goods without a shop.</p></div>
+        </li>
+        <li class="rv">
+          <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg></span>
+          <div><h3 data-i="f2h">Chat and make offers directly with sellers</h3><p data-i="f2p">Ask, send an offer, counter or accept, then pick a meeting place and time in the same chat.</p>
+            <div class="quick" aria-label="Quick replies"><span>Available pa po?</span><span>Last price po?</span><span>Pwede GCash?</span></div></div>
+        </li>
+        <li class="rv">
+          <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><h3 data-i="f3h">Find deals and local shops near you</h3><p data-i="f3p">Browse by category or by distance, and follow the shops you like.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block finds" aria-labelledby="t-finds">
+    <div class="wrap">
+      <div class="head rv"><h2 class="title" id="t-finds" data-i="finds_title">Made for island life.</h2><p class="lead" data-i="finds_lead">Whatever you need, someone nearby has it. Whatever you no longer use, someone nearby wants it.</p></div>
+      <div class="bento"><article class="tile xl rv" style="--c1:#3cc1e0;--c2:#1f8fb8"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l4-6h5l4 6M12 10l-2-4H7M14 6h3"/></svg><svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l4-6h5l4 6M12 10l-2-4H7M14 6h3"/></svg><h3 data-i="f_a">Scooters, bikes and boats</h3><p data-i="f_as">Motorbikes, bicycles, e-bikes, boats and the parts to keep them running.</p></article><article class="tile  rv" style="--c1:#5570d8;--c2:#7c9cff"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 1 2 1"/><path d="M4 11l5-7 3 5 2-2 4 4"/></svg><svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 1 2 1"/><path d="M4 11l5-7 3 5 2-2 4 4"/></svg><h3 data-i="f_b">Snorkel, surf and outdoor gear</h3><p data-i="f_bs">Water sports, camping and everything for a day out.</p></article><article class="tile  rv" style="--c1:#ffc24b;--c2:#e89a1c"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><h3 data-i="f_c">Homemade food and kakanin</h3><p data-i="f_cs">Cakes, ready meals, snacks and fresh seafood.</p></article><article class="tile  rv" style="--c1:#7662d6;--c2:#9b8cf0"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><h3 data-i="f_d">Local services</h3><p data-i="f_ds">Cleaning, repairs, lessons, rentals and events.</p></article><article class="tile  rv" style="--c1:#d6668f;--c2:#f58fb5"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><h3 data-i="f_f">Phones, cameras and gadgets</h3><p data-i="f_fs">Laptops, audio, gaming and accessories.</p></article><article class="tile xl rv" style="--c1:#00957f;--c2:#00c2a8"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg><svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg><h3 data-i="f_e">Furniture and home for long stays</h3><p data-i="f_es">Furniture, kitchen, bedding and appliances, from people who are moving on.</p></article><article class="tile  rv" style="--c1:#e8704a;--c2:#ff9f6b"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><h3 data-i="f_g">Clothes for everyone</h3><p data-i="f_gs">Women's, men's and kids' clothes, pre-loved and new.</p></article></div>
+      <div class="both">
+        <div class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><div><h3 data-i="b1h">Locals and travellers, one marketplace</h3><p data-i="b1p">No Philippine number? Sign in with any email. Staying a month or living here for years, you are welcome.</p></div></div>
+        <div class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><h3 data-i="b2h">In the language you speak</h3><p data-i="b2p">English, Taglish and Español, with a switch in one tap.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pros" aria-labelledby="t-pros">
+    <div class="wrap">
+      <div class="copy rv">
+        <h2 class="title" id="t-pros" data-i="pros_title">Need a hand? Find a pro nearby.</h2>
+        <p class="lead" data-i="pros_lead">Electricians, cleaners, air-con repair, tutors, movers and more. Local professionals and businesses list their services, and you chat with them directly.</p>
+        <div class="biz-line"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M9 20v-6h6v6M4 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/></svg></span><p><strong data-i="pros_bh">Running a business?</strong><span data-i="pros_bp">Offer your services, open a storefront, or list your whole business for sale.</span></p></div>
+        <a class="btn" href="#join" style="justify-self:start;margin-top:6px" data-i="fin_btn">Join the waitlist</a>
+      </div>
+      <ul class="svc"><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span data-i="s1">Electrician</span></li><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><span data-i="s2">Plumber</span></li><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span data-i="s3">House cleaning</span></li><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg></span><span data-i="s4">Air-con repair</span></li><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5-3 3-5-5zM13 11L4 20"/></svg></span><span data-i="s5">Painter and handyman</span></li><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></span><span data-i="s6">Tutors and lessons</span></li><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 18h.01M17 18h.01"/></svg></span><span data-i="s7">Moving and transport</span></li><li class="rv "><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span data-i="s8">Events and catering</span></li><li class="rv hot"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M9 20v-6h6v6M4 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/></svg></span><span data-i="s9">Business for sale</span></li></ul>
+    </div>
+  </section>
+
+  <section class="block pal" aria-labelledby="t-pal">
+    <div class="wrap">
+      <div class="copy rv">
+        <h2 class="title" id="t-pal" data-i="pal_title">Opening first in El Nido and Port Barton.</h2>
+        <p class="lead" data-i="pal_lead">Made for the people who live, work and visit there. Pick your area, or let your phone find the nearest one. We never show your exact address.</p>
+        <div class="facts"><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>El Nido</b><span>Palawan</span></div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Port Barton</b><span>San Vicente, Palawan</span></div></div></div>
+      <div class="scene rv"><div class="photo"><img src="assets/el-nido.webp" width="1400" height="1050" alt="Limestone mountain above the bay in El Nido, with outrigger boats and a white sand beach." loading="lazy"></div><span class="tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>El Nido, Palawan</span><figure class="mapcard" style="margin:0"><svg viewBox="0 80 440 360" role="img" aria-label="Map of north Palawan highlighting El Nido and Port Barton" class="mapsvg"><g class="grid"><path d="M0 0V500" /><path d="M0 0H440" /><path d="M44 0V500" /><path d="M0 44H440" /><path d="M88 0V500" /><path d="M0 88H440" /><path d="M132 0V500" /><path d="M0 132H440" /><path d="M176 0V500" /><path d="M0 176H440" /><path d="M220 0V500" /><path d="M0 220H440" /><path d="M264 0V500" /><path d="M0 264H440" /><path d="M308 0V500" /><path d="M0 308H440" /><path d="M352 0V500" /><path d="M0 352H440" /><path d="M396 0V500" /><path d="M0 396H440" /><path d="M440 0V500" /><path d="M0 440H440" /><path d="M484 0V500" /><path d="M0 484H440" /></g><circle cx="389.3" cy="334.6" r="3.6" fill="var(--brand-deep)" fill-opacity="0.55"/><circle cx="313.3" cy="341.4" r="3.6" fill="var(--brand-deep)" fill-opacity="0.55"/><circle cx="347.8" cy="16.5" r="3.6" fill="var(--brand-deep)" fill-opacity="0.55"/><circle cx="164.7" cy="412.5" r="3.6" fill="var(--brand-deep)" fill-opacity="0.55"/><circle cx="133.6" cy="341.4" r="3.6" fill="var(--brand-deep)" fill-opacity="0.55"/><circle cx="223.5" cy="243.2" r="3.6" fill="var(--brand-deep)" fill-opacity="0.55"/><circle class="pp" cx="182.0" cy="121.4" r="6"/><circle cx="182.0" cy="121.4" r="7" fill="var(--brand)"/><circle cx="182.0" cy="121.4" r="2.6" fill="#06231e"/><text x="196.0" y="126.4" text-anchor="start">El Nido</text><circle class="pp" cx="106.0" cy="385.4" r="6"/><circle cx="106.0" cy="385.4" r="7" fill="var(--brand)"/><circle cx="106.0" cy="385.4" r="2.6" fill="#06231e"/><text x="120.0" y="390.4" text-anchor="start">Port Barton</text></svg><figcaption>North Palawan</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="block tight who" aria-labelledby="t-who">
+    <div class="wrap">
+      <h2 class="title rv" id="t-who" data-i="who_title" style="grid-column:1/-1;margin-bottom:18px">One app for neighbours and local businesses.</h2>
+      <article class="rv">
+        <h3 data-i="w1h">Selling something at home?</h3>
+        <p data-i="w1p">Clear a shelf, earn a little, help someone nearby.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="w1a">Free to post, up to 7 active listings</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="w1b">Seller levels that grow with every sale</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="w1c">Your first sale comes with a free Boost</span></li>
+        </ul>
+      </article>
+      <article class="biz rv">
+        <h3 data-i="w2h">Running a local business?</h3>
+        <p data-i="w2p">Give your shop a home that people nearby can follow.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="w2a">A storefront with your logo, cover, hours and contact</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="w2b">Your products show up in search and categories</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="w2c">Followers get notified about what is new</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="block tight" aria-labelledby="t-trust">
+    <div class="wrap">
+      <h2 class="title rv" id="t-trust" data-i="tr_title">Built for meeting people in real life.</h2>
+      <ul class="trust-list">
+        <li class="rv"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><div><h3 data-i="t1h">Report and block</h3><p data-i="t1p">Flag a scam, a fake or a prohibited item. Block anyone, as a buyer or a seller.</p></div></li>
+        <li class="rv"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></span><div><h3 data-i="t2h">Your address stays private</h3><p data-i="t2p">Others only see your town. Meetups happen at places you both choose.</p></div></li>
+        <li class="rv"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><h3 data-i="t3h">Reviews from real buyers</h3><p data-i="t3p">Only the person who bought an item can review that seller.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block tight" aria-labelledby="t-faq">
+    <div class="wrap faq-grid">
+      <div class="faq-side rv">
+        <h2 class="title" id="t-faq" data-i="faq_title">Before you join.</h2>
+        <p class="lead" data-i="faq_lead">Quick answers about how Gusto Mo will work.</p>
+        <div class="faq-cta">
+          <strong data-i="faq_cta_t">Still curious?</strong>
+          <p data-i="faq_cta_p">Join the waitlist and we will send you the launch email with everything you need.</p>
+          <a class="btn sm" href="#join" data-i="fin_btn">Join the waitlist</a>
+        </div>
+      </div>
+      <div class="faq-list rv">
+        <div class="qa open">
+          <h3><button type="button" class="qa-q" id="q1b" aria-expanded="true" aria-controls="q1p"><span class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i="q1">When does Gusto Mo open?</span><span class="qa-plus" aria-hidden="true"></span></button></h3>
+          <div class="qa-a" id="q1p" role="region" aria-labelledby="q1b"><div><p data-i="a1">Soon. Join the waitlist and we will email you the day it opens.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa-q" id="q2b" aria-expanded="false" aria-controls="q2p"><span class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="8" cy="8" r="1.4"/></svg></span><span data-i="q2">Is it free?</span><span class="qa-plus" aria-hidden="true"></span></button></h3>
+          <div class="qa-a" id="q2p" role="region" aria-labelledby="q2b"><div><p data-i="a2">Posting is free, with up to 7 active listings at a time. Paid plans for sellers who want more will come later, and nothing is charged on a sale.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa-q" id="q3b" aria-expanded="false" aria-controls="q3p"><span class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span data-i="q3">Can I get my order delivered?</span><span class="qa-plus" aria-hidden="true"></span></button></h3>
+          <div class="qa-a" id="q3p" role="region" aria-labelledby="q3b"><div><p data-i="a3">Not yet. For now you chat and meet up. Delivery is coming soon.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa-q" id="q4b" aria-expanded="false" aria-controls="q4p"><span class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span data-i="q4">Which languages does it speak?</span><span class="qa-plus" aria-hidden="true"></span></button></h3>
+          <div class="qa-a" id="q4p" role="region" aria-labelledby="q4b"><div><p data-i="a4">English, Taglish and Español, and you can switch any time.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa-q" id="q5b" aria-expanded="false" aria-controls="q5p"><span class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><span data-i="q5">Where can I use it?</span><span class="qa-plus" aria-hidden="true"></span></button></h3>
+          <div class="qa-a" id="q5p" role="region" aria-labelledby="q5b"><div><p data-i="a5">On Android, iPhone and the web, starting in El Nido and Port Barton.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block final" aria-labelledby="t-final">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="t-final"><span data-i="fin_a">Want it?</span> <em data-i="fin_b">Find it.</em></h2>
+        <p data-i="fin_p">Be one of the first in El Nido and Port Barton to buy, sell and connect on Gusto Mo.</p>
+        <div class="socials" id="socials"></div>
+      </div>
+      <div class="join dark">
+        <form class="wlform" novalidate>
+          <fieldset class="int"><legend data-i="int_q">What will you do first?</legend>
+            <label><input type="radio" name="interest" value="buy"><span data-i="int_buy">Buy</span></label>
+            <label><input type="radio" name="interest" value="sell"><span data-i="int_sell">Sell</span></label>
+            <label><input type="radio" name="interest" value="shop"><span data-i="int_shop">Promote my shop</span></label>
+          </fieldset>
+          <label class="lbl" for="email2" data-i="form_label">Get an email the day we open</label>
+          <div class="field">
+            <input id="email2" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required placeholder="you@example.com" data-ph="form_ph">
+            <button class="btn" type="submit" data-i="form_btn">Notify me</button>
+          </div>
+          <input class="hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="msg" role="status" aria-live="polite"></p>
+          <p class="note" data-i="form_note">Free to join. We only email you when Gusto Mo opens.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="word"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 17v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#19d3b9" stroke-width="4" stroke-linecap="round"/><path d="M10 16h28a3 3 0 0 1 3 3l2 21a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4l2-21a3 3 0 0 1 3-3z" fill="#19d3b9"/><path d="M16 27a8 8 0 0 0 16 0" fill="none" stroke="#06231e" stroke-width="4" stroke-linecap="round"/></svg>Gusto Mo</span>
+    <div class="flags" id="footflags" role="group" aria-label="Language"></div>
+    <span class="handle" id="handle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg><span><span data-i="follow">Follow us</span> @gustomo</span></span>
+    <span style="flex-basis:100%">© 2026 Gusto Mo · Palawan, Philippines</span>
+  </div>
+</footer>
+
+<script>
+/* ===== CONFIG =====
+   FORM_URL: Formspree endpoint that receives the waitlist emails (public URL, safe to publish).
+   SOCIAL:   profile URLs for @gustomo. Empty ones are hidden; with none set, the handle shows as plain text. */
+var CONFIG = { FORM_URL: 'https://formspree.io/f/mdegvvqd', SOCIAL: { facebook: '', instagram: '', tiktok: '' } };
+document.documentElement.classList.add('js');
+
+var FLAGS = {
+  en: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="30" fill="#012169"/><path d="M0 0l30 30M30 0L0 30" stroke="#fff" stroke-width="5"/><path d="M0 0l30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M15 0v30M0 15h30" stroke="#fff" stroke-width="8"/><path d="M15 0v30M0 15h30" stroke="#C8102E" stroke-width="4.6"/></svg>',
+  tl: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="15" fill="#0038A8"/><rect y="15" width="30" height="15" fill="#CE1126"/><path d="M0 0l22 15L0 30z" fill="#fff"/><circle cx="7" cy="15" r="3" fill="#FCD116"/></svg>',
+  es: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="30" fill="#AA151B"/><rect y="7.5" width="30" height="15" fill="#F1BF00"/></svg>'
+};
+var NAMES = { en: 'English', tl: 'Taglish', es: 'Español' };
+var CODES = { en: 'EN', tl: 'TL', es: 'ES' };
+
+var T = {
+  en: {
+    nav_cta: 'Join the waitlist', soon: 'Coming soon', h1a: 'Almost', h1b: 'here.', sub: "Palawan's new local marketplace.",
+    lead: 'Buy and sell anything with people near you, in El Nido and Port Barton. No middlemen, no shipping hassle.',
+    form_label: 'Get an email the day we open', form_ph: 'you@example.com', form_btn: 'Notify me', form_note: 'Free to join. We only email you when Gusto Mo opens.',
+    where_more: 'and all of Palawan', chip_offer: 'Make an offer', tagline: 'Buy · Sell · Connect', pros_title: 'Need a hand? Find a pro nearby.', pros_lead: 'Electricians, cleaners, air-con repair, tutors, movers and more. Local professionals and businesses list their services, and you chat with them directly.', pros_bh: 'Running a business?', pros_bp: 'Offer your services, open a storefront, or list your whole business for sale.', s1: 'Electrician', s2: 'Plumber', s3: 'House cleaning', s4: 'Air-con repair', s5: 'Painter and handyman', s6: 'Tutors and lessons', s7: 'Moving and transport', s8: 'Events and catering', s9: 'Business for sale', finds_title: 'Made for island life.', finds_lead: 'Whatever you need, someone nearby has it. Whatever you no longer use, someone nearby wants it.', f_a: 'Scooters, bikes and boats', f_as: 'Motorbikes, bicycles, e-bikes, boats and the parts to keep them running.', f_b: 'Snorkel, surf and outdoor gear', f_bs: 'Water sports, camping and everything for a day out.', f_c: 'Homemade food and kakanin', f_cs: 'Cakes, ready meals, snacks and fresh seafood.', f_d: 'Local services', f_ds: 'Cleaning, repairs, lessons, rentals and events.', f_e: 'Furniture and home for long stays', f_es: 'Furniture, kitchen, bedding and appliances, from people who are moving on.', f_f: 'Phones, cameras and gadgets', f_fs: 'Laptops, audio, gaming and accessories.', f_g: 'Clothes for everyone', f_gs: "Women's, men's and kids' clothes, pre-loved and new.", b1h: 'Locals and travellers, one marketplace', b1p: 'No Philippine number? Sign in with any email. Staying a month or living here for years, you are welcome.', b2h: 'In the language you speak', b2p: 'English, Taglish and Español, with a switch in one tap.', pal_f1: 'towns', pal_f2: 'barangays', int_q: 'What will you do first?', int_buy: 'Buy', int_sell: 'Sell', int_shop: 'Promote my shop',
+    feat_title: 'Want it? Find it.', feat_lead: 'Everything you need to trade with your neighbours, in one app.',
+    f1h: 'Post your items for free in seconds', f1p: 'Take a photo, add a price and post. Sell second-hand and local goods without a shop.',
+    f2h: 'Chat and make offers directly with sellers', f2p: 'Ask, send an offer, counter or accept, then pick a meeting place and time in the same chat.',
+    f3h: 'Find deals and local shops near you', f3p: 'Browse by category or by distance, and follow the shops you like.',
+    pal_title: 'Opening first in El Nido and Port Barton.',
+    pal_lead: 'Made for the people who live, work and visit there. Pick your area, or let your phone find the nearest one. We never show your exact address.',
+    who_title: 'One app for neighbours and local businesses.',
+    w1h: 'Selling something at home?', w1p: 'Clear a shelf, earn a little, help someone nearby.',
+    w1a: 'Free to post, up to 7 active listings', w1b: 'Seller levels that grow with every sale', w1c: 'Your first sale comes with a free Boost',
+    w2h: 'Running a local business?', w2p: 'Give your shop a home that people nearby can follow.',
+    w2a: 'A storefront with your logo, cover, hours and contact', w2b: 'Your products show up in search and categories', w2c: 'Followers get notified about what is new',
+    tr_title: 'Built for meeting people in real life.',
+    t1h: 'Report and block', t1p: 'Flag a scam, a fake or a prohibited item. Block anyone, as a buyer or a seller.',
+    t2h: 'Your address stays private', t2p: 'Others only see your town. Meetups happen at places you both choose.',
+    t3h: 'Reviews from real buyers', t3p: 'Only the person who bought an item can review that seller.',
+    faq_title: 'Before you join.', faq_lead: 'Quick answers about how Gusto Mo will work.', faq_cta_t: 'Still curious?', faq_cta_p: 'Join the waitlist and we will send you the launch email with everything you need.',
+    q1: 'When does Gusto Mo open?', a1: 'Soon. Join the waitlist and we will email you the day it opens.',
+    q2: 'Is it free?', a2: 'Posting is free, with up to 7 active listings at a time. Paid plans for sellers who want more will come later, and nothing is charged on a sale.',
+    q3: 'Can I get my order delivered?', a3: 'Not yet. For now you chat and meet up. Delivery is coming soon.',
+    q4: 'Which languages does it speak?', a4: 'English, Taglish and Español, and you can switch any time.',
+    q5: 'Where can I use it?', a5: 'On Android, iPhone and the web, starting in El Nido and Port Barton.',
+    fin_a: 'Want it?', fin_b: 'Find it.', fin_p: 'Be one of the first in El Nido and Port Barton to buy, sell and connect on Gusto Mo.', fin_btn: 'Join the waitlist', follow: 'Follow us',
+    m_ok: 'You are on the list. We will email you when we open.', m_dup: 'You are already on the list. Thank you.', m_bad: 'Please enter a valid email address.',
+    m_err: 'Something went wrong. Please try again in a moment.', m_off: 'The waitlist is not connected yet.', m_busy: 'Sending…'
+  },
+  tl: {
+    nav_cta: 'Sumali sa waitlist', soon: 'Coming soon', h1a: 'Malapit', h1b: 'na.', sub: 'Ang bagong local marketplace ng Palawan.',
+    lead: 'Bumili at magbenta sa mga taong malapit sa iyo, sa El Nido at Port Barton. Walang middleman, walang abala sa shipping.',
+    form_label: 'Padalhan ka ng email sa araw ng opening', form_ph: 'ikaw@example.com', form_btn: 'I-notify ako', form_note: 'Libre sumali. Mag-e-email lang kami kapag bukas na ang Gusto Mo.',
+    where_more: 'at buong Palawan', chip_offer: 'Mag-offer', tagline: 'Bumili · Magbenta · Kumonekta', pros_title: 'Kailangan ng tulong? Maghanap ng propesyonal sa malapit.', pros_lead: 'Electrician, naglilinis, aircon repair, tutor, lipat-bahay at marami pa. Naglilista ang mga lokal na propesyonal at negosyo ng kanilang serbisyo, at direkta kang makakausap sa chat.', pros_bh: 'May negosyo?', pros_bp: 'Mag-alok ng serbisyo, magbukas ng storefront, o ibenta ang buong negosyo mo.', s1: 'Electrician', s2: 'Tubero', s3: 'Paglilinis ng bahay', s4: 'Aircon repair', s5: 'Pintor at handyman', s6: 'Tutor at lessons', s7: 'Lipat-bahay at transport', s8: 'Events at catering', s9: 'Negosyong ibinebenta', finds_title: 'Ginawa para sa buhay-isla.', finds_lead: 'Kahit ano ang kailangan mo, may meron malapit sa iyo. Kahit ano ang hindi mo na ginagamit, may gusto nito sa malapit.', f_a: 'Scooters, bisikleta at bangka', f_as: 'Motor, bisikleta, e-bike, bangka at mga piyesa.', f_b: 'Snorkel, surf at outdoor gear', f_bs: 'Water sports, camping at lahat para sa isang araw sa labas.', f_c: 'Lutong bahay at kakanin', f_cs: 'Cakes, lutong ulam, snacks at sariwang seafood.', f_d: 'Lokal na serbisyo', f_ds: 'Linis, repair, lessons, rentals at events.', f_e: 'Furniture at gamit-bahay para sa matagalang stay', f_es: 'Furniture, kusina, bedding at appliances, mula sa mga aalis na.', f_f: 'Phones, camera at gadgets', f_fs: 'Laptop, audio, gaming at accessories.', f_g: 'Damit para sa lahat', f_gs: 'Pambabae, panlalaki at pambata, pre-loved at bago.', b1h: 'Locals at travellers, isang marketplace', b1p: 'Walang Philippine number? Mag-sign in gamit ang kahit anong email. Isang buwan ka man o taon-taon na rito, welcome ka.', b2h: 'Sa wikang gamit mo', b2p: 'English, Taglish at Español, isang tap lang para lumipat.', pal_f1: 'bayan', pal_f2: 'barangay', int_q: 'Ano ang una mong gagawin?', int_buy: 'Bumili', int_sell: 'Magbenta', int_shop: 'I-promote ang shop ko',
+    feat_title: 'Gusto mo? Hanapin mo.', feat_lead: 'Lahat ng kailangan mo para makipagkalakalan sa mga kapitbahay, sa isang app.',
+    f1h: 'Mag-post ng gamit nang libre, sa ilang segundo', f1p: 'Kumuha ng litrato, ilagay ang presyo, at i-post. Magbenta ng pre-loved at lokal na gamit kahit walang shop.',
+    f2h: 'Mag-chat at mag-offer direkta sa seller', f2p: 'Magtanong, magpadala ng offer, mag-counter o mag-accept, tapos pumili ng lugar at oras ng meetup sa parehong chat.',
+    f3h: 'Hanapin ang deals at local shops na malapit sa iyo', f3p: 'Mag-browse ayon sa category o layo, at i-follow ang mga shop na gusto mo.',
+    pal_title: 'Unang magbubukas sa El Nido at Port Barton.',
+    pal_lead: 'Para sa mga nakatira, nagtatrabaho at bumibisita roon. Piliin ang lugar mo, o hayaang hanapin ng phone mo ang pinakamalapit. Hindi namin ipinapakita ang eksaktong address mo.',
+    who_title: 'Isang app para sa mga kapitbahay at lokal na negosyo.',
+    w1h: 'May ibebenta sa bahay?', w1p: 'Maglinis ng estante, kumita nang kaunti, tumulong sa kapitbahay.',
+    w1a: 'Libre mag-post, hanggang 7 active listings', w1b: 'Seller levels na tumataas sa bawat benta', w1c: 'May libreng Boost ang unang benta mo',
+    w2h: 'May lokal na negosyo?', w2p: 'Bigyan ang shop mo ng tahanan na maaaring sundan ng mga taga-roon.',
+    w2a: 'Storefront na may logo, cover, oras at contact', w2b: 'Lumalabas ang products mo sa search at categories', w2c: 'Naaabisuhan ang followers sa mga bago',
+    tr_title: 'Ginawa para sa personal na pagkikita.',
+    t1h: 'Mag-report at mag-block', t1p: 'I-report ang scam, peke o bawal na item. Mag-block ng kahit sino, buyer man o seller.',
+    t2h: 'Pribado ang address mo', t2p: 'Bayan mo lang ang nakikita ng iba. Sa lugar na pareho ninyong pinili ang meetup.',
+    t3h: 'Reviews mula sa totoong buyers', t3p: 'Ang bumili lang ng item ang puwedeng mag-review sa seller.',
+    faq_title: 'Bago ka sumali.', faq_lead: 'Mabilisang sagot kung paano gagana ang Gusto Mo.', faq_cta_t: 'May tanong pa?', faq_cta_p: 'Sumali sa waitlist at ipapadala namin ang launch email na may lahat ng kailangan mo.',
+    q1: 'Kailan magbubukas ang Gusto Mo?', a1: 'Malapit na. Sumali sa waitlist at mag-e-email kami sa araw ng opening.',
+    q2: 'Libre ba?', a2: 'Libre ang mag-post, hanggang 7 active listings. May paid plans para sa gustong dumami, darating pa lang, at walang kinakaltas sa bawat benta.',
+    q3: 'Puwede bang i-deliver ang order ko?', a3: 'Hindi pa. Sa ngayon, mag-chat at magkita. Coming soon ang delivery.',
+    q4: 'Anong mga wika ang gamit?', a4: 'English, Taglish at Español, at puwede kang lumipat anumang oras.',
+    q5: 'Saan ko ito magagamit?', a5: 'Sa Android, iPhone at web, simula sa El Nido at Port Barton.',
+    fin_a: 'Gusto mo?', fin_b: 'Hanapin mo.', fin_p: 'Maging isa sa mga una sa El Nido at Port Barton na bumili, magbenta at kumonekta sa Gusto Mo.', fin_btn: 'Sumali sa waitlist', follow: 'I-follow kami',
+    m_ok: 'Nasa listahan ka na. Mag-e-email kami kapag bukas na.', m_dup: 'Nasa listahan ka na. Salamat.', m_bad: 'Maglagay ng valid na email address.',
+    m_err: 'May problema. Subukan ulit mamaya.', m_off: 'Hindi pa konektado ang waitlist.', m_busy: 'Ipinapadala…'
+  },
+  es: {
+    nav_cta: 'Unirme a la lista', soon: 'Muy pronto', h1a: 'Casi', h1b: 'listo.', sub: 'El nuevo marketplace local de Palawan.',
+    lead: 'Compra y vende lo que quieras con gente cerca de ti, en El Nido y Port Barton. Sin intermediarios, sin líos de envío.',
+    form_label: 'Recibe un email el día que abramos', form_ph: 'tu@ejemplo.com', form_btn: 'Avísame', form_note: 'Es gratis. Solo te escribiremos cuando abra Gusto Mo.',
+    where_more: 'y toda Palawan', chip_offer: 'Hacer una oferta', tagline: 'Compra · Vende · Conecta', pros_title: '¿Necesitas ayuda? Encuentra un profesional cerca.', pros_lead: 'Electricistas, limpieza, reparación de aire acondicionado, profesores, mudanzas y más. Profesionales y negocios locales publican sus servicios y tú chateas con ellos directamente.', pros_bh: '¿Tienes un negocio?', pros_bp: 'Ofrece tus servicios, abre una tienda o pon tu negocio entero en venta.', s1: 'Electricista', s2: 'Fontanero', s3: 'Limpieza del hogar', s4: 'Reparación de aire acondicionado', s5: 'Pintor y manitas', s6: 'Profesores y clases', s7: 'Mudanzas y transporte', s8: 'Eventos y catering', s9: 'Negocio en venta', finds_title: 'Hecho para la vida en la isla.', finds_lead: 'Lo que necesites, alguien cerca lo tiene. Lo que ya no uses, alguien cerca lo quiere.', f_a: 'Scooters, bicis y barcos', f_as: 'Motos, bicicletas, e-bikes, barcos y los repuestos para mantenerlos.', f_b: 'Snorkel, surf y aire libre', f_bs: 'Deportes acuáticos, camping y todo para un día fuera.', f_c: 'Comida casera y kakanin', f_cs: 'Tartas, platos preparados, snacks y marisco fresco.', f_d: 'Servicios locales', f_ds: 'Limpieza, reparaciones, clases, alquileres y eventos.', f_e: 'Muebles y hogar para estancias largas', f_es: 'Muebles, cocina, ropa de cama y electrodomésticos, de gente que se va.', f_f: 'Móviles, cámaras y gadgets', f_fs: 'Portátiles, audio, gaming y accesorios.', f_g: 'Ropa para todos', f_gs: 'De mujer, hombre y niños, de segunda mano y nueva.', b1h: 'Locales y viajeros, un solo marketplace', b1p: '¿Sin número filipino? Entra con cualquier email. Si estás un mes o llevas años, eres bienvenido.', b2h: 'En el idioma que hablas', b2p: 'English, Taglish y Español, con un cambio en un toque.', pal_f1: 'municipios', pal_f2: 'barangays', int_q: '¿Qué harás primero?', int_buy: 'Comprar', int_sell: 'Vender', int_shop: 'Promocionar mi tienda',
+    feat_title: '¿Lo quieres? Encuéntralo.', feat_lead: 'Todo lo que necesitas para comerciar con tus vecinos, en una sola app.',
+    f1h: 'Publica tus artículos gratis en segundos', f1p: 'Haz una foto, pon el precio y publica. Vende segunda mano y productos locales sin tener tienda.',
+    f2h: 'Chatea y haz ofertas directamente con vendedores', f2p: 'Pregunta, envía una oferta, contraofrece o acepta, y elige lugar y hora para quedar en el mismo chat.',
+    f3h: 'Encuentra ofertas y tiendas locales cerca de ti', f3p: 'Explora por categoría o por distancia y sigue las tiendas que te gusten.',
+    pal_title: 'Abrimos primero en El Nido y Port Barton.',
+    pal_lead: 'Pensado para quienes viven, trabajan y visitan esos lugares. Elige tu zona, o deja que tu teléfono encuentre la más cercana. Nunca mostramos tu dirección exacta.',
+    who_title: 'Una app para vecinos y negocios locales.',
+    w1h: '¿Vendes algo de casa?', w1p: 'Despeja una estantería, gana un poco y ayuda a alguien cercano.',
+    w1a: 'Publicar es gratis, hasta 7 anuncios activos', w1b: 'Niveles de vendedor que suben con cada venta', w1c: 'Tu primera venta incluye un Boost gratis',
+    w2h: '¿Tienes un negocio local?', w2p: 'Dale a tu tienda un hogar que la gente de la zona pueda seguir.',
+    w2a: 'Una tienda con tu logo, portada, horario y contacto', w2b: 'Tus productos aparecen en búsquedas y categorías', w2c: 'Tus seguidores reciben aviso de las novedades',
+    tr_title: 'Pensado para quedar en persona.',
+    t1h: 'Denuncia y bloquea', t1p: 'Marca una estafa, una falsificación o un artículo prohibido. Bloquea a quien sea, seas comprador o vendedor.',
+    t2h: 'Tu dirección es privada', t2p: 'Los demás solo ven tu municipio. Las quedadas son en sitios que elegís los dos.',
+    t3h: 'Reseñas de compradores reales', t3p: 'Solo quien compró un artículo puede reseñar al vendedor.',
+    faq_title: 'Antes de unirte.', faq_lead: 'Respuestas rápidas sobre cómo funcionará Gusto Mo.', faq_cta_t: '¿Aún con dudas?', faq_cta_p: 'Únete a la lista y te enviaremos el email de lanzamiento con todo lo que necesitas.',
+    q1: '¿Cuándo abre Gusto Mo?', a1: 'Muy pronto. Únete a la lista y te escribiremos el día que abra.',
+    q2: '¿Es gratis?', a2: 'Publicar es gratis, hasta 7 anuncios activos a la vez. Más adelante habrá planes de pago para quien quiera más, y no se cobra nada por cada venta.',
+    q3: '¿Puedo recibir mi pedido en casa?', a3: 'Todavía no. Por ahora se chatea y se queda en persona. El envío llega próximamente.',
+    q4: '¿Qué idiomas habla?', a4: 'English, Taglish y Español, y puedes cambiar cuando quieras.',
+    q5: '¿Dónde puedo usarla?', a5: 'En Android, iPhone y web, empezando por El Nido y Port Barton.',
+    fin_a: '¿Lo quieres?', fin_b: 'Encuéntralo.', fin_p: 'Sé de los primeros en El Nido y Port Barton en comprar, vender y conectar en Gusto Mo.', fin_btn: 'Unirme a la lista', follow: 'Síguenos',
+    m_ok: 'Ya estás en la lista. Te escribiremos cuando abramos.', m_dup: 'Ya estabas en la lista. Gracias.', m_bad: 'Introduce un email válido.',
+    m_err: 'Algo salió mal. Inténtalo de nuevo en un momento.', m_off: 'La lista de espera aún no está conectada.', m_busy: 'Enviando…'
+  }
+};
+
+var lang = 'en'; /* English is the original language. A visitor's own choice is remembered. */
+try { var saved = localStorage.getItem('gm_lang'); if (saved && T[saved]) lang = saved; } catch (e) {}
+
+var menu = document.getElementById('langlist'), lbtn = document.getElementById('langbtn'), foot = document.getElementById('footflags');
+Object.keys(NAMES).forEach(function (k) {
+  var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('data-lang', k);
+  b.innerHTML = '<span class="flag">' + FLAGS[k] + '</span><span>' + NAMES[k] + '</span><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  menu.appendChild(b);
+  var f = document.createElement('button'); f.type = 'button'; f.setAttribute('data-lang', k);
+  f.innerHTML = '<span class="flag">' + FLAGS[k] + '</span><span>' + NAMES[k] + '</span>'; foot.appendChild(f);
+});
+function openMenu(o) { menu.classList.toggle('open', o); lbtn.setAttribute('aria-expanded', String(o)); if (o) { var c = menu.querySelector('[aria-checked="true"]'); if (c) c.focus(); } }
+lbtn.addEventListener('click', function () { openMenu(!menu.classList.contains('open')); });
+document.addEventListener('click', function (e) { if (!e.target.closest('#langmenu')) openMenu(false); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { openMenu(false); lbtn.focus(); } });
+menu.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) { setLang(b.getAttribute('data-lang')); openMenu(false); lbtn.focus(); } });
+foot.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) setLang(b.getAttribute('data-lang')); });
+
+function setLang(l) {
+  lang = T[l] ? l : 'en';
+  document.documentElement.lang = lang === 'tl' ? 'fil' : lang;
+  var d = T[lang];
+  document.querySelectorAll('[data-i]').forEach(function (el) { var k = el.getAttribute('data-i'); if (d[k] != null) el.textContent = d[k]; });
+  document.querySelectorAll('[data-ph]').forEach(function (el) { var k = el.getAttribute('data-ph'); if (d[k] != null) el.setAttribute('placeholder', d[k]); });
+  document.querySelectorAll('.fcat').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+  document.querySelectorAll('#cats span[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+  document.getElementById('curflag').innerHTML = FLAGS[lang]; document.getElementById('curcode').textContent = CODES[lang];
+  menu.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-lang') === lang)); });
+  foot.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+  try { localStorage.setItem('gm_lang', lang); } catch (e) {}
+}
+setLang(lang);
+
+var SOC = {
+  facebook: ['Facebook', '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/>'],
+  instagram: ['Instagram', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'],
+  tiktok: ['TikTok', '<path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2 5 5 5"/>']
+};
+var socBox = document.getElementById('socials'), firstUrl = '';
+Object.keys(SOC).forEach(function (k) {
+  var u = CONFIG.SOCIAL[k]; if (!u) return; firstUrl = firstUrl || u;
+  var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+  a.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SOC[k][1] + '</svg><span>' + SOC[k][0] + '</span>';
+  socBox.appendChild(a);
+});
+if (firstUrl) { socBox.classList.add('on'); var h = document.getElementById('handle'); var ha = document.createElement('a'); ha.href = firstUrl; ha.target = '_blank'; ha.rel = 'noopener'; ha.className = 'handle'; ha.innerHTML = h.innerHTML; h.replaceWith(ha); }
+
+/* header: show logo and CTA after the hero lockup leaves the viewport */
+(function () {
+  var target = document.querySelector('.hero h1'); if (!target || !('IntersectionObserver' in window)) { document.body.classList.add('past'); return; }
+  new IntersectionObserver(function (es) { document.body.classList.toggle('past', !es[0].isIntersecting); }, { rootMargin: '-64px 0px 0px 0px' }).observe(target);
+})();
+
+/* scroll entrance: items already in view show immediately; the rest rise as they arrive */
+var rv = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  rv.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 60 + 'ms'; io.observe(el); });
+} else { rv.forEach(function (el) { el.classList.add('static'); }); }
+
+/* hero parallax: layers drift with the pointer using a damped follow (desktop, fine pointer, motion allowed) */
+(function () {
+  var stage = document.getElementById('stage'), hero = document.getElementById('hero');
+  if (!stage || !window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var layers = [].slice.call(stage.querySelectorAll('.lay')).map(function (el) { return { el: el, d: parseFloat(el.getAttribute('data-d')) || 0 }; });
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  function tick() {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    layers.forEach(function (l) { l.el.style.transform = 'translate3d(' + (cx * l.d * 100).toFixed(2) + 'px,' + (cy * l.d * 100).toFixed(2) + 'px,0)'; });
+    raf = (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) ? requestAnimationFrame(tick) : 0;
+  }
+  hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2; if (!raf) raf = requestAnimationFrame(tick); });
+  hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+})();
+
+/* faq accordion: one panel open at a time, first open by default */
+document.querySelectorAll('.qa-q').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var item = b.closest('.qa'), open = !item.classList.contains('open');
+    document.querySelectorAll('.qa.open').forEach(function (o) { o.classList.remove('open'); o.querySelector('.qa-q').setAttribute('aria-expanded', 'false'); });
+    if (open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  });
+});
+
+/* waitlist: every form with .wlform posts to Formspree */
+document.querySelectorAll('.wlform').forEach(function (form) {
+  var msg = form.querySelector('.msg'), btn = form.querySelector('button[type="submit"]'), mail = form.querySelector('input[type="email"]');
+  function say(k, cls) { msg.textContent = T[lang][k]; msg.className = 'msg ' + (cls || ''); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = mail.value.trim().toLowerCase();
+    if (form.querySelector('.hp').value) return;                       /* honeypot: bots fill it */
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return say('m_bad', 'err');
+    if (!CONFIG.FORM_URL) return say('m_off', 'err');
+    var pick = form.querySelector('input[name="interest"]:checked');
+    btn.disabled = true; say('m_busy');
+    fetch(CONFIG.FORM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: email, interest: pick ? pick.value : 'not specified', language: lang, source: 'gusto-mo landing' })
+    }).then(function (r) {
+      if (r.ok) { say('m_ok', 'ok'); form.reset(); } else if (r.status === 422) say('m_bad', 'err'); else say('m_err', 'err');
+    }).catch(function () { say('m_err', 'err'); }).then(function () { btn.disabled = false; });
+  });
+});
+</script>
+
+</body>
+</html>
